@@ -1,0 +1,19 @@
+uuid: ee2bc6d0-b57e-47ca-9cea-3a7a8cfc1cef
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.sul_person__current_role
+field_name: sul_person__current_role
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

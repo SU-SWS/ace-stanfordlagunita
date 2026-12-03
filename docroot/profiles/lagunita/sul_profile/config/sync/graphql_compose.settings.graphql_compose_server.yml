@@ -951,9 +951,13 @@ field_config:
         enabled: true
       su_person_type_group:
         enabled: true
+      sul_person__current_role:
+        enabled: true
       sul_person__libcal_id:
         enabled: true
       sul_person__libguide_id:
+        enabled: true
+      sul_person__orcid:
         enabled: true
     stanford_policy:
       body:
