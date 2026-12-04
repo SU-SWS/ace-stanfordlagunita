@@ -1,5 +1,7 @@
 adding:
   hidden:
+    sul_person__current_role: true
     sul_person__libcal_id: true
     sul_person__libguide_id: true
+    sul_person__orcid: true
 removing: {  }
