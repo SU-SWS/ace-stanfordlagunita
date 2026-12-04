@@ -12,7 +12,7 @@ field_validation_rules:
     title: 'Supported Social Links'
     data:
       validate_mode: direct
-      pattern: /(google|twitter|bsky|github|threads|flickr|mastodon|instagram|linkedin|youtube|x|facebook)\.(com|app|org|net)/
+      pattern: /(google|twitter|bsky|github|threads|flickr|mastodon|instagram|linkedin|youtube|vimeo|x|facebook)\.(com|app|org|net)/
       message: 'Social URL is not supported.'
     weight: 2
     uuid: 929a9985-e3c7-4a86-9ff1-d9f349df4932
