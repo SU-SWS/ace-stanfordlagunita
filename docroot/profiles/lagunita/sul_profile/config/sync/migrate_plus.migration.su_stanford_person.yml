@@ -21,6 +21,7 @@ source:
     link_text: 'View Full Stanford Profile'
     file_destination: 'public://media/person/'
     file_extension: .jpg
+    photo_suffix: _350x350
     photo_params: '?placeHolderImage=false&access_token='
     email_domain: '@stanford.edu'
     law_email_domain: '@law.stanford.edu'
@@ -74,7 +75,7 @@ source:
     -
       name: large_profile_photo
       label: 'Large Profile Photo'
-      selector: profilePhotos/350x522/url
+      selector: profilePhotos/350x350/url
     -
       name: appointments
       label: 'Administrative Appointments'
@@ -135,6 +136,14 @@ source:
       name: searchTokens
       label: searchTokens
       selector: searchTokens
+    -
+      name: current_role
+      label: 'Current Role at Stanford'
+      selector: currentRoleAtStanford
+    -
+      name: orcid
+      label: 'ORCID iD'
+      selector: orcid/full/text
   ids:
     sunetid:
       type: string
@@ -221,6 +230,7 @@ process:
       - alias
       - separator
       - '@image_timestamp'
+      - constants/photo_suffix
       - constants/file_extension
   cap_token:
     plugin: oauth2_access_token
@@ -374,6 +384,32 @@ process:
     source:
       - '@libguide_email'
       - '@libguide_search'
+  sul_person__current_role:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: current_role
+    -
+      plugin: str_replace
+      regex: true
+      search: '/\s*<br\s*\/?>\s*/i'
+      replace: "\n"
+    -
+      plugin: callback
+      callable: strip_tags
+    -
+      plugin: callback
+      callable: html_entity_decode
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: skip_on_empty
+      method: process
+  sul_person__orcid/uri:
+    plugin: skip_on_empty
+    method: process
+    source: orcid
   su_imported:
     plugin: default_value
     default_value: 1
@@ -409,8 +445,10 @@ destination:
     - su_person_scholarly_interests/format
     - su_person_scholarly_interests/value
     - su_person_short_title
+    - sul_person__current_role
     - sul_person__libcal_id
     - sul_person__libguide_id
+    - sul_person__orcid/uri
     - title
     - type
 idMap: {  }

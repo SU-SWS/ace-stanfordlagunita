@@ -1,0 +1,23 @@
+uuid: 52d1e456-d47a-42b3-8aa3-ad3426194fc9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.sul_person__orcid
+    - node.type.stanford_person
+  module:
+    - link
+id: node.stanford_person.sul_person__orcid
+field_name: sul_person__orcid
+entity_type: node
+bundle: stanford_person
+label: 'ORCID iD'
+description: 'Full ORCID iD URL, for example https://orcid.org/0000-0002-1825-0097. Imported from Stanford Profiles.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link
