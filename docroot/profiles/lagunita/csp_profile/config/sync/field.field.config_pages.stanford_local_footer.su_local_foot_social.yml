@@ -16,7 +16,7 @@ field_name: su_local_foot_social
 entity_type: config_pages
 bundle: stanford_local_footer
 label: 'Social Links'
-description: 'Links added in this section will automatically create icons that will appear in your footer. Supported social links include: Bluesky, Facebook, Flickr, Github, Google Scholar, Instagram, LinkedIn, Mastodon.social, Threads, X, and YouTube.'
+description: 'Links added in this section will automatically create icons that will appear in your footer. Supported social links include: Bluesky, Facebook, Flickr, Github, Google Scholar, Instagram, LinkedIn, Mastodon.social, Threads, Vimeo, X, and YouTube.'
 required: false
 translatable: false
 default_value: {  }

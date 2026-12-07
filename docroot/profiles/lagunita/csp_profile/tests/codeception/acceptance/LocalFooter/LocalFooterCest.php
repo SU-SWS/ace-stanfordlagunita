@@ -121,6 +121,11 @@ class LocalFooterCest {
     $I->click('Save');
 
     $I->canSee('Social URL is not supported.');
+    $I->fillField('su_local_foot_social[0][uri]', 'https://vimeo.com/stanfordcontinuingstudies');
+    $I->click('Save');
+    $I->dontSee('Social URL is not supported.');
+    $I->see('Local Footer has been', '.messages-list');
+
     $I->fillField('su_local_foot_social[0][uri]', 'http://facebook.com');
     $I->click('Save');
 
