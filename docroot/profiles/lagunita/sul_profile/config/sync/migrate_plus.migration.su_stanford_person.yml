@@ -143,7 +143,7 @@ source:
     -
       name: orcid
       label: 'ORCID iD'
-      selector: orcid
+      selector: orcid/full/text
   ids:
     sunetid:
       type: string
@@ -407,7 +407,8 @@ process:
       plugin: skip_on_empty
       method: process
   sul_person__orcid/uri:
-    plugin: sul_orcid_url
+    plugin: skip_on_empty
+    method: process
     source: orcid
   su_imported:
     plugin: default_value
