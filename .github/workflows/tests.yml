@@ -171,7 +171,7 @@ jobs:
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
         with:
-          key: ${{ secrets.SSH_KEY }}
+          key: ${{ secrets.ACQUIA_SSH_PRIVATE_KEY }}
           name: id_rsa
           known_hosts: ${{ secrets.KNOWN_HOSTS }}
           if_key_exists: fail
@@ -179,24 +179,90 @@ jobs:
       - uses: ./.github/actions/setup-project
         with:
           cache-key: ${{ vars.CACHE_KEY }}
+      - name: Database cache key
+        id: db-key
+        env:
+          SITE: ${{ matrix.site }}
+          DRUSH_CONFIG_HASH: ${{ hashFiles('drush/drush.yml') }}
+        run: |
+          # The same remote alias `drush drupal:sync` uses: site.remote-alias
+          # in the site's sws.yml, or @<site>.prod.
+          REMOTE=$(php -r 'require "vendor/autoload.php"; $f = "docroot/sites/$argv[1]/sws.yml";
+            $a = is_file($f) ? (Symfony\Component\Yaml\Yaml::parseFile($f)["site"]["remote-alias"] ?? "") : "";
+            echo "@" . ltrim($a ?: "$argv[1].prod", "@");' "$SITE")
+          echo "remote=$REMOTE" >> "$GITHUB_OUTPUT"
+          # A new copy each ISO week. drush.yml holds the sql:sanitize
+          # options, so changing it also starts a new copy.
+          echo "key=db-updates-$SITE-${DRUSH_CONFIG_HASH:0:12}-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+      # The sanitized production database from before any updates ran, reused
+      # for up to a week because copying it from Acquia is the slowest part of
+      # the job. Updates run on every job, so the copy works for every branch.
+      # Caches made on 4.x can be restored by any branch, including pull
+      # requests from forks of this public repository, so the dump is encrypted
+      # with STANFORD_ENCRYPT, which those runs don't get. To force a fresh copy,
+      # delete the cache with `gh cache delete <key>`; the key is in the
+      # previous step's log.
+      - name: Restore the database cache
+        id: db-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: db/${{ matrix.site }}.sql.gz.enc
+          key: ${{ steps.db-key.outputs.key }}
       - name: Sync and update the site
         id: sync
         env:
           SITE: ${{ matrix.site }}
+          REMOTE: ${{ steps.db-key.outputs.remote }}
         run: |
+          # The default shell doesn't set pipefail, and the database is piped
+          # through gzip and openssl.
+          set -o pipefail
           # A site without a production alias has nothing to sync.
-          if ! drush sa "@$SITE.prod" > /dev/null; then
-            echo "No @$SITE.prod alias; skipping."
+          if ! drush sa "$REMOTE" > /dev/null; then
+            echo "No $REMOTE alias; skipping."
             exit 0
           fi
           mysql -h 127.0.0.1 -u root -pdrupal -e 'SET GLOBAL max_allowed_packet=67108864;'
           mkdir -p docroot/sites/default/files
           rm -rf "docroot/sites/$SITE/files"
           ln -s ../default/files "docroot/sites/$SITE/files"
-          drush drupal:sync --site="$SITE" -n
+          DUMP="db/$SITE.sql.gz.enc"
+          # The same steps as `drush drupal:sync`, split so the database can be
+          # cached after it is sanitized and before the updates run.
+          drush "@$SITE.local" sql:drop -y
+          if [ -f "$DUMP" ] && openssl enc -d -aes-256-cbc -pbkdf2 -pass env:STANFORD_ENCRYPT -in "$DUMP" | gunzip | drush "@$SITE.local" sql:cli; then
+            echo "Imported the cached database."
+          else
+            if [ -f "$DUMP" ]; then
+              # For example after STANFORD_ENCRYPT is rotated. This run doesn't
+              # replace the cache; delete it to have the next run save a new one.
+              echo "::warning::Couldn't import the cached database; copying it from $REMOTE instead."
+              rm "$DUMP"
+              drush "@$SITE.local" sql:drop -y
+            fi
+            drush sql:sync "$REMOTE" "@$SITE.local" -y
+            drush "@$SITE.local" sql:sanitize -y
+            if [ -n "$STANFORD_ENCRYPT" ]; then
+              mkdir -p db
+              # Written under another name first, so a dump that fails partway
+              # is never saved to the cache.
+              drush "@$SITE.local" sql:dump | gzip | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:STANFORD_ENCRYPT -out "$DUMP.tmp"
+              mv "$DUMP.tmp" "$DUMP"
+              ls -lh "$DUMP"
+            fi
+          fi
+          drush "@$SITE.local" deploy -y
           .github/ci/start-web-server.sh
           curl -sS -I --fail http://localhost/
           echo 'synced=true' >> "$GITHUB_OUTPUT"
+      # Saved even when the updates or the front end build fail: the copy is
+      # from before the updates ran.
+      - name: Save the database cache
+        if: ${{ !cancelled() && steps.db-cache.outputs.cache-hit != 'true' && hashFiles(format('db/{0}.sql.gz.enc', matrix.site)) != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: db/${{ matrix.site }}.sql.gz.enc
+          key: ${{ steps.db-key.outputs.key }}
       # Each multisite is served by its own Next.js front end repository. The
       # site to repository mapping lives in `project.frontend-repos` in
       # drush/drush.yml; a site with no entry there skips these steps.
@@ -232,6 +298,7 @@ jobs:
           # Creates the next_site entity plus the service accounts the front end
           # authenticates with, then prints the matching credentials.
           drush su-next-connect >> frontend/.env.local
+          drush xmlsitemap:rebuild
           cd frontend
           # The front ends pin their Yarn version in package.json.
           corepack enable
@@ -263,7 +330,7 @@ jobs:
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
         with:
-          key: ${{ secrets.SSH_KEY }}
+          key: ${{ secrets.ACQUIA_SSH_PRIVATE_KEY }}
           name: id_rsa
           known_hosts: ${{ secrets.KNOWN_HOSTS }}
           if_key_exists: fail

@@ -186,7 +186,7 @@ vendor/bin/phpunit -c docroot/core docroot/modules/custom/<module>/tests/src/Uni
   - `drush codeception --suite=functional` — JavaScript via Selenium/chromedriver; slow.
   - CI runs both suites per site in shards against a fresh `drush drupal:install --site=<site>`,
     with tests from `docroot/profiles/lagunita/<profile>/tests/codeception`.
-- CI's `DB Updates` job syncs each site's prod database, runs updates, and then clones and builds that site's front
+- CI's `DB Updates` job syncs each site's prod database (a sanitized, encrypted copy cached for up to a week), runs updates, and then clones and builds that site's front
   end (from `project.frontend-repos`) against it.
 
 ## Local environment

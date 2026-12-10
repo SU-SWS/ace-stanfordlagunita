@@ -9,6 +9,9 @@ adding:
       - paragraphs
   third_party_settings:
     field_group:
+      group_name_titles:
+        children:
+          - sul_person__current_role
       group_bio_content:
         children:
           - sul_person__libcal_id
@@ -16,9 +19,6 @@ adding:
       group_interests_affiliations:
         children:
           - sul_person__orcid
-      group_name_titles:
-        children:
-          - sul_person__current_role
   content:
     body:
       weight: 7
