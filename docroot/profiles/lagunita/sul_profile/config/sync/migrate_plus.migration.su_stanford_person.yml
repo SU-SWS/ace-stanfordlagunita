@@ -393,7 +393,8 @@ process:
       plugin: str_replace
       regex: true
       search: '/\s*<br\s*\/?>\s*/i'
-      replace: "\n"
+      replace: |+
+
     -
       plugin: callback
       callable: strip_tags
