@@ -72,6 +72,7 @@
         "drupal/core-recommended": "^11",
         "drupal/ui_patterns_ds": "^1.0@alpha",
         "drush/drush": "^13.6",
+        "enshrined/svg-sanitize": "1.0.0 as 0.22.1",
         "su-sws/stanford_profile": "13.x-dev",
         "su-sws/stanford_profile_helper": "11.x-dev",
         "su-sws/sws-drush-commands": "2.x-dev",

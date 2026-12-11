@@ -23,6 +23,13 @@ updates and config import, and then clones and builds the site's Next.js front e
 in `drush/drush.yml`) against it. This catches back-end changes that break a front-end build before they are
 deployed.
 
+The sanitized production database is cached for each site from before the updates run, and reused for up to a week
+(the cache key ends in the ISO week, and also changes with `drush/drush.yml`, which holds the `sql:sanitize`
+options). The updates run on every job, so a copy made on any branch works for every branch. The dump is encrypted
+with `STANFORD_ENCRYPT`, because pull requests from forks of this public repository can restore caches made on
+`4.x` but don't get secrets. To force a fresh copy, delete the cache with `gh cache delete <key>`; the key is in the
+job's `Database cache key` step.
+
 A separate `Secret Scan` workflow runs gitleaks on pull requests, on pushes to `4.x` and weekly. If it reports a
 real secret, rotate it: it is already in the git history. Add false positives to `.gitleaksignore` with a comment.
 
