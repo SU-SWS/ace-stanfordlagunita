@@ -1,5 +1,20 @@
 # Lagunita
 
+4.1.0
+--------------------------------------------------------------------------------
+- Update profiles from stanford_profile 13.2.1, Drupal core 11.5.0 and composer dependencies (#314)
+- SUP: Update sitemap xml config to include sup books (#288)
+
+4.0.8
+--------------------------------------------------------------------------------
+- Update profiles from stanford_profile 13.1.0 and composer dependencies (#313)
+- Update profiles from stanford_profile 13.x and composer dependencies (#311, #308)
+- SUL23-1017-1108: Import Current Role, ORCID iD and square photo from CAP for SUL people (#309)
+- CSP-370: Fix validation for Vimeo social links (#310)
+- Run CI on the GitHub runner and replace Gitpod with a dev container (#307)
+- SUP: Added additional cleanup drush commands (#304)
+- CSP: Map more Salesforce course fields and convert descriptions to paragraphs (#305)
+
 4.0.7
 --------------------------------------------------------------------------------
 - Updated dependencies (Drupal core 11.4.12, Drush 13.8.1)
