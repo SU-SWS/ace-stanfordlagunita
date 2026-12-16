@@ -18,9 +18,6 @@ adding:
         placeholder: ''
       third_party_settings: {  }
 removing:
-  dependencies:
-    config:
-      - field.field.media.image.su_import_lookup
   content:
     field_media_image:
       weight: 26

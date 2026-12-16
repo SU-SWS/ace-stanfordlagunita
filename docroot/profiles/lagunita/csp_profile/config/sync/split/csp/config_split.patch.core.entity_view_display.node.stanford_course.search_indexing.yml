@@ -3,9 +3,6 @@ adding:
     config:
       - field.field.node.stanford_course.csp_course_department
       - field.field.node.stanford_course.csp_course_format
-      - field.field.node.stanford_course.su_course_filters
-      - field.field.node.stanford_course.su_imported
-      - field.field.node.stanford_course.su_search_exclusion
   content:
     body:
       weight: 1

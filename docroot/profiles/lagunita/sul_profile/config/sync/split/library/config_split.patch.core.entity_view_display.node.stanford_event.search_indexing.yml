@@ -1,8 +1,6 @@
 adding:
   dependencies:
     config:
-      - field.field.node.stanford_event.su_event_tags
-      - field.field.node.stanford_event.su_imported
       - field.field.node.stanford_event.sul_event__image
       - field.field.node.stanford_event.sul_event_alt_loc_link
       - field.field.node.stanford_event.sul_event_experience
@@ -10,8 +8,4 @@ adding:
     sul_event__image: true
     sul_event_alt_loc_link: true
     sul_event_experience: true
-removing:
-  dependencies:
-    config:
-      - field.field.node.stanford_event.su_event_localist_id
-      - field.field.node.stanford_event.su_search_exclusion
+removing: {  }

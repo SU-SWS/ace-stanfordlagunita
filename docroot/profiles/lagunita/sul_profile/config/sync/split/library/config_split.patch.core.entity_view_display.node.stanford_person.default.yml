@@ -1,7 +1,17 @@
 adding:
+  dependencies:
+    config:
+      - field.field.node.stanford_person.sul_person__current_role
+      - field.field.node.stanford_person.sul_person__libcal_id
+      - field.field.node.stanford_person.sul_person__libguide_id
+      - field.field.node.stanford_person.sul_person__orcid
   hidden:
     sul_person__current_role: true
     sul_person__libcal_id: true
     sul_person__libguide_id: true
     sul_person__orcid: true
-removing: {  }
+removing:
+  dependencies:
+    config:
+      - views.view.stanford_news
+      - views.view.stanford_publications

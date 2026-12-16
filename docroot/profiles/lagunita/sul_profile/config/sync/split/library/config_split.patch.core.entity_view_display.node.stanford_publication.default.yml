@@ -1,0 +1,7 @@
+adding: {  }
+removing:
+  dependencies:
+    config:
+      - views.view.stanford_publications
+    module:
+      - views

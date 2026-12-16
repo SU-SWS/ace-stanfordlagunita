@@ -1,4 +1,8 @@
 adding:
+  dependencies:
+    config:
+      - field.field.node.stanford_course.csp_course_department
+      - field.field.node.stanford_course.csp_course_format
   hidden:
     csp_course_department: true
     csp_course_format: true

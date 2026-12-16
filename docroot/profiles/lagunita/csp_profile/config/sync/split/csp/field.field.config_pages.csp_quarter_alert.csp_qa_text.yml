@@ -5,6 +5,8 @@ dependencies:
   config:
     - config_pages.type.csp_quarter_alert
     - field.storage.config_pages.csp_qa_text
+    - filter.format.plain_text
+    - filter.format.stanford_minimal_html
   module:
     - text
 id: config_pages.csp_quarter_alert.csp_qa_text

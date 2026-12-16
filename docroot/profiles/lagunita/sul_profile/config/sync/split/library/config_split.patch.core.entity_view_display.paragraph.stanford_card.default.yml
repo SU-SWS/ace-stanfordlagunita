@@ -3,14 +3,15 @@ adding:
     config:
       - field.field.paragraph.stanford_card.sul_card_image_caption
       - field.field.paragraph.stanford_card.sul_card_super_head
-  third_party_settings:
-    ds:
-      regions:
-        card_body:
-          - sul_card_image_caption
-        card_super_headline:
-          - sul_card_super_head
+    module:
+      - element_class_formatter
   content:
+    su_card_header:
+      settings:
+        link_rel: canonical
+    su_card_super_header:
+      settings:
+        link_rel: canonical
     sul_card_image_caption:
       type: string_list_class
       label: hidden
@@ -19,7 +20,7 @@ adding:
         list_type: ul
       third_party_settings: {  }
       weight: 0
-      region: card_body
+      region: content
     sul_card_super_head:
       type: wrapper_class
       label: hidden
@@ -32,11 +33,5 @@ adding:
         trim: 200
       third_party_settings: {  }
       weight: 0
-      region: card_super_headline
-removing:
-  dependencies:
-    module:
-      - ds
-      - empty_fields
-      - field_formatter_class
-      - field_label
+      region: content
+removing: {  }

@@ -6,7 +6,6 @@ adding:
       - field.field.config_pages.csp_quarter_alert.csp_qa_label
       - field.field.config_pages.csp_quarter_alert.csp_qa_text
     module:
-      - options
       - text
   content:
     csp_qa_color:

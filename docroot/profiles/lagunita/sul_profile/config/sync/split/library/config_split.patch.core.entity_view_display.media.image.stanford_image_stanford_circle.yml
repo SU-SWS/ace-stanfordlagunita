@@ -1,7 +1,6 @@
 adding:
   dependencies:
     config:
-      - field.field.media.image.su_media_category
       - field.field.media.image.sul_image_credit
   content:
     field_media_image:
@@ -9,9 +8,6 @@ adding:
   hidden:
     sul_image_credit: true
 removing:
-  dependencies:
-    config:
-      - field.field.media.image.su_import_lookup
   content:
     field_media_image:
       weight: 6

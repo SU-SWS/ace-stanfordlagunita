@@ -1,0 +1,8 @@
+adding:
+  dependencies:
+    config:
+      - views.view.sul_news
+removing:
+  dependencies:
+    config:
+      - views.view.stanford_news

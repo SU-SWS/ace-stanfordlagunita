@@ -1,0 +1,8 @@
+adding:
+  dependencies:
+    config:
+      - views.view.sul_events
+removing:
+  dependencies:
+    config:
+      - views.view.stanford_events

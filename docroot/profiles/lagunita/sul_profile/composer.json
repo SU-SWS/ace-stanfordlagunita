@@ -11,7 +11,9 @@
             "url": "https://packages.drupal.org/8"
         }
     ],
-    "require": {},
+    "require": {
+        "drupal/ds": "^3.37"
+    },
     "config": {
         "sort-packages": true
     },
