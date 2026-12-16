@@ -87,8 +87,6 @@ adding:
       weight: 54
 removing:
   dependencies:
-    config:
-      - field.field.node.stanford_event.su_event_localist_id
     module:
       - change_labels
       - layout_paragraphs

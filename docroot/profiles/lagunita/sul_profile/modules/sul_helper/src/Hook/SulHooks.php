@@ -13,9 +13,11 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\filter\FilterFormatInterface;
 use Drupal\migrate\Plugin\MigrateSourceInterface;
 use Drupal\migrate\Plugin\MigrationInterface;
 use Drupal\migrate\Row;
+use Drupal\sul_helper\Config\ConfigOverrides;
 use Drupal\sul_helper\Plugin\paragraphs\Behavior\SuCardStylesBehaviors;
 use Drupal\sul_helper\SulServiceInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -43,6 +45,31 @@ class SulHooks {
     protected SulServiceInterface $sulService,
     protected ConfigFactoryInterface $configFactory,
   ) {}
+
+  /**
+   * Implements hook_ENTITY_TYPE_presave() for filter_format.
+   *
+   * The image credit filter is added to text formats by a config override, not
+   * stored config, so that the formats don't depend on sul_helper. A format
+   * that is loaded with overrides and saved again (for example by a core
+   * post-update that uses ConfigEntityUpdater) would otherwise write the
+   * override into stored config, and config split would then completely split
+   * the format, and everything that depends on it, into the library split.
+   *
+   * @see \Drupal\sul_helper\Config\ConfigOverrides
+   */
+  #[Hook('filter_format_presave')]
+  public function filterFormatPresave(FilterFormatInterface $format): void {
+    if (
+      !in_array($format->getConfigDependencyName(), ConfigOverrides::IMAGE_CREDIT_FORMATS) ||
+      !isset($format->get('filters')['sul_image_credit'])
+    ) {
+      return;
+    }
+    $format->removeFilter('sul_image_credit');
+    // Dependencies were calculated before presave hooks run.
+    $format->calculateDependencies();
+  }
 
   /**
    * Implements hook_paragraphs_behavior_info_alter().

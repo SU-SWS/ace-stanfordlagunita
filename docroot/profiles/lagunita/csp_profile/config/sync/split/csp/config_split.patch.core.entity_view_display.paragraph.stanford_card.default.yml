@@ -1,4 +1,7 @@
 adding:
+  dependencies:
+    config:
+      - field.field.paragraph.stanford_card.csp_card_bg_color
   hidden:
     csp_card_bg_color: true
 removing: {  }

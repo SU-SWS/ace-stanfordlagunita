@@ -8,7 +8,6 @@ dependencies:
     - paragraphs.paragraphs_type.sul_home_image
   module:
     - change_labels
-    - field_formatter_class
     - maxlength
     - media_library
     - text

@@ -8,6 +8,7 @@ dependencies:
     - field.field.paragraph.stanford_card.su_card_header
     - field.field.paragraph.stanford_card.su_card_link
     - field.field.paragraph.stanford_card.su_card_media
+    - field.field.paragraph.stanford_card.su_card_super_header
     - field.field.paragraph.stanford_card.sul_card_image_caption
     - field.field.paragraph.stanford_card.sul_card_super_head
     - paragraphs.paragraphs_type.stanford_card

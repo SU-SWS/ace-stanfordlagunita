@@ -1,7 +1,4 @@
 adding:
-  dependencies:
-    config:
-      - field.field.node.stanford_page.su_search_exclusion
   hidden:
     sum_minimal_head_foot: true
 removing: {  }

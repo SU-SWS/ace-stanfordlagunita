@@ -1,4 +1,7 @@
 adding:
+  dependencies:
+    config:
+      - field.field.media.image.sul_image_credit
   hidden:
     sul_image_credit: true
 removing: {  }

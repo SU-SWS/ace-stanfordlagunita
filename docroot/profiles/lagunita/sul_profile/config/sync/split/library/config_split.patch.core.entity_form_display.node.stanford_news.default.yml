@@ -51,7 +51,6 @@ adding:
 removing:
   dependencies:
     module:
-      - change_labels
       - layout_paragraphs
   content:
     path:

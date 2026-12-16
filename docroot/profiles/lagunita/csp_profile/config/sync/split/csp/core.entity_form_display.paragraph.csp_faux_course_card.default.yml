@@ -17,7 +17,6 @@ dependencies:
     - field_group
     - link
     - media_library
-    - options
     - paragraphs
 third_party_settings:
   field_group:

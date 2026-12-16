@@ -1,5 +1,31 @@
 adding:
+  dependencies:
+    config:
+      - field.field.node.stanford_news.sul_rel_links
+      - field.field.node.stanford_news.sul_rel_links_heading
+      - views.view.sul_news
+    module:
+      - views
+  third_party_settings:
+    layout_builder:
+      sections:
+        -
+          components:
+            03aed37a-e4ab-4ee4-b996-0523074be664:
+              uuid: 03aed37a-e4ab-4ee4-b996-0523074be664
+              region: main
+              configuration:
+                id: 'views_block:sul_news-topics_list'
+                label: ''
+                label_display: '0'
+                provider: views
+                views_label: ''
+                items_per_page: 0
+              weight: 3
   hidden:
     sul_rel_links: true
     sul_rel_links_heading: true
-removing: {  }
+removing:
+  dependencies:
+    config:
+      - views.view.stanford_news
