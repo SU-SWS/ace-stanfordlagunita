@@ -20,7 +20,7 @@ Human-oriented docs live in `README.md` and `docs/` — read `docs/architecture.
 
 ## What this is
 
-One Drupal 11 (core `~11.4`, PHP ≥ 8.3, CI on PHP 8.4, Drush 13) multisite codebase hosting
+One Drupal 11 (core `~11.5`, PHP ≥ 8.3, CI on PHP 8.4, Drush 13) multisite codebase hosting
 **fully decoupled** back ends. Each site has its own install profile; front ends are separate
 Next.js repos that read from Drupal (GraphQL, and JSON:API is enabled), with the `next` module calling the front ends
 back to revalidate pages and show previews. Content flows one way: Drupal → Next.js.
